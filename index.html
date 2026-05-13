@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bantaeng Digital Map</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #b9dcff, #d9dde3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 420px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        text-align: center;
+    }
+
+    h1 {
+        color: #4b7ea8;
+        margin-bottom: 10px;
+    }
+
+    .stickers {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #555;
+    }
+
+    textarea {
+        width: 90%;
+        height: 120px;
+        padding: 15px;
+        border-radius: 12px;
+        border: 2px solid #aac7e8;
+        resize: none;
+        font-size: 16px;
+        outline: none;
+        background: #f7fbff;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #6ea8dc;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #4d90cf;
+    }
+
+    .output {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f1f6fb;
+        border-radius: 12px;
+        min-height: 60px;
+        color: #444;
+        text-align: left;
+    }
+
+    .positive {
+        color: #3f8cff;
+        font-weight: bold;
+        text-shadow: 0 0 8px #7fc3ff;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🗺️ The Bantaeng Digital Map</h1>
+
+    <div class="stickers">
+        💙🌤️✨🧠📍
+    </div>
+
+    <p>
+        Tulis kekhawatiranmu tentang masa depan.
+        Website akan membantu mengubah kata negatif
+        menjadi lebih positif ✨
+    </p>
+
+    <textarea id="textInput"
+    placeholder="Contoh: Saya takut gagal dan merasa bodoh..."></textarea>
+
+    <br>
+
+    <button onclick="changeWords()">Ubah Menjadi Positif</button>
+
+    <div class="output" id="output">
+        Hasil akan muncul di sini...
+    </div>
+</div>
+
+<script>
+
+function changeWords() {
+
+    let text = document.getElementById("textInput").value;
+
+    const words = {
+        "gagal": "sukses",
+        "takut": "berani",
+        "bodoh": "pintar",
+        "malas": "rajin",
+        "lemah": "kuat",
+        "sedih": "bahagia"
+    };
+
+    for (let negative in words) {
+
+        let positive = words[negative];
+
+        let regex = new RegExp(negative, "gi");
+
+        text = text.replace(
+            regex,
+            `<span class="positive">${positive}</span>`
+        );
+    }
+
+    document.getElementById("output").innerHTML = text;
+}
+
+</script>
+
+</body>
+      </html>
